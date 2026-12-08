@@ -367,11 +367,15 @@ export function assetsPlugin(pluginOpts?: AssetsPluginOptions): Plugin[] {
               BUILD_ASSETS_MANIFEST_NAME,
             ),
           );
-          code = code.replaceAll(
+          const output = new MagicString(code);
+          output.replaceAll(
             "virtual:fullstack/assets-manifest",
             () => replacement,
           );
-          return { code };
+          return {
+            code: output.toString(),
+            map: output.generateMap({ hires: "boundary" }),
+          };
         }
         return;
       },
