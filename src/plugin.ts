@@ -186,7 +186,9 @@ export function assetsPlugin(pluginOpts?: AssetsPluginOptions): Plugin[] {
       // copy assets to client (mainly for server css)
       const clientOutDir = builder.environments["client"]!.config.build.outDir;
       for (const asset of Object.values(bundleMap[environmentName]!)) {
-        if (asset.type === "asset") {
+        // copying the server's sourcemaps here would publish its source code
+        // so just checking that the asset has original file names before copying
+        if (asset.type === "asset" && asset.originalFileNames.length > 0) {
           const srcFile = path.join(outDir, asset.fileName);
           const destFile = path.join(clientOutDir, asset.fileName);
           fs.mkdirSync(path.dirname(destFile), { recursive: true });
